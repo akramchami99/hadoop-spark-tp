@@ -4,20 +4,40 @@ __pycache__/
 .ipynb_checkpoints/
 .venv/
 venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
 
 # Local configuration
 .env
 .env.*
 !.env.example
+!.env.*.example
 
 # Operating system and editor files
 .DS_Store
 Thumbs.db
+Desktop.ini
 .vscode/
 .idea/
+~$*
 
-# TP1 downloads and generated Spark output
+# Logs and interrupted downloads
+*.log
+*.part
+hs_err_pid*
+replay_pid*
+
+# Generated Spark and Derby files
+.sparkStaging/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Wikipedia downloads and Spark event logs for TP1
 /TP1/data/
-/TP1/spark-warehouse/
-/TP1/metastore_db/
-/TP1/derby.log
+
+# Keep TP2/data, notebooks, code, and validation reports in Git.

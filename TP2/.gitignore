@@ -1,5 +1,7 @@
-events/*
-!events/.gitkeep
-resultats/*
-!resultats/.gitkeep
-notebooks/.ipynb_checkpoints/
+# Generated Spark events
+/events/*
+!/events/.gitkeep
+
+# Charts are also saved in the notebook; ignore generated exports.
+/resultats/*
+!/resultats/.gitkeep
