@@ -1,0 +1,23 @@
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Operating system and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# TP1 downloads and generated Spark output
+/TP1/data/
+/TP1/spark-warehouse/
+/TP1/metastore_db/
+/TP1/derby.log

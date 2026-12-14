@@ -1,0 +1,37 @@
+services:
+  spark-master:
+    image: apache/spark:3.5.1
+    container_name: crunch-spark-master
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.master.Master
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    ports:
+      - "7077:7077"
+      - "8080:8080"
+      - "4040:4040"
+    volumes:
+      - ./data:/work/data
+      - ./jobs:/work/jobs:ro
+      - ./validation:/work/validation
+      - ./conf:/opt/spark/conf:ro
+  spark-worker:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.worker.Worker spark://spark-master:7077 --cores 2 --memory 2g
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    depends_on:
+      - spark-master
+    volumes:
+      - ./data:/work/data
+      - ./jobs:/work/jobs:ro
+      - ./conf:/opt/spark/conf:ro
+  spark-history:
+    image: apache/spark:3.5.1
+    command: /opt/spark/bin/spark-class org.apache.spark.deploy.history.HistoryServer
+    environment:
+      SPARK_NO_DAEMONIZE: "true"
+    ports:
+      - "18080:18080"
+    volumes:
+      - ./data:/work/data
+      - ./conf:/opt/spark/conf:ro
