@@ -1,0 +1,1 @@
+{"country": "France", "city": "Paris", "event_time": "2026-12-15T13:00:00.000Z", "variable": "temperature", "observed_value": 12.6, "expected_value": 5.918172043010756, "is_anomaly": true, "anomaly_type": "chaleur"}

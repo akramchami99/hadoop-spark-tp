@@ -1,0 +1,1 @@
+{"country": "France", "city": "Paris", "debut": 2016, "fin": 2025, "chaud": {"date": "2019-07-25", "valeur": 40.7}, "froid": {"date": "2018-02-08", "valeur": -10.2}, "rafale": {"date": "2018-01-03", "valeur": 28.8}, "pluie": {"date": "2024-10-09", "valeur": 55.8}, "pluie_7j": {"date": "2016-06-02", "valeur": 93.7}}
